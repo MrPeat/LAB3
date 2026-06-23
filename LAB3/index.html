@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Website</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&fa
+mily=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- ── Navigation ── -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">MyWeb</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#course">Course</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#hobby">Hobbies</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <!-- ── Hero ── -->
+    <section class="hero" id="home">
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+            <p class="hero__greeting">สวัสดี! ฉันภานุวัฒน์</p>
+            <h1 class="hero__name">ภานุวัฒน์ ขันทกะพันธ์</h1>
+            <p class="hero__role">Computer Science Student | Web Developer</p>
+            <div class="hero__actions">
+                <a href="#projects" class="btn btn--primary">View My Work</a>
+                <a href="#contact" class="btn btn--outline">Contact Me</a>
+            </div>
+        </div>
+    </section>
+    <!-- ── About Me ── -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section__title">About Me</h2>
+            <div class="about__grid">
+                <div class="about__img">
+                    <div class="avatar-placeholder"></div>
+                </div>
+                <div class="about__text">
+                    <h3>นิสิตชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์</h3>
+                    <p>สวัสดีครับยินดีที่ได้รู้จักนะ เราเพชรนะยินดีที่ได้รู้จัก</p>
+                    <p>รายวิชาโปรด: Web Application Development | ชอบสร้างสิ่งใหม่ๆ ด้วย Code</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ── Course ── -->
+    <section class="section section--alt" id="course">
+        <div class="container">
+            <h2 class="section__title">Courses</h2>
+            <div class="course__grid">
+                <div class="course-card">
+                    <div class="coursecard__code">0004272</div>
+                    <div class="course-card__name">ผู้ประกอบการรุ่นใหม่สร้างรายได้จากฟาร์ม</div>
+                </div>
+                <div class="course-card">
+                    <div class="coursecard__code">0214311</div>
+                    <div class="course-card__name">ชุดวิชากระบวนการตรวจสอบและการพัฒนาคุณภาพซอฟต์แวร์</div>
+                </div>
+                <div class="course-card">
+                    <div class="coursecard__code">0214321</div>
+                    <div class="course-card__name">ชุดวิชาการออกแบบและพัฒนาเว็บแอปพลิเคชัน</div>
+                </div>
+                <div class="course-card">
+                    <div class="coursecard__code">0214333</div>
+                    <div class="course-card__name">เทคโนโลยีพาณิชย์อิเล็กทรอนิกส์</div>
+                </div>
+                <div class="course-card">
+                    <div class="coursecard__code">0214372</div>
+                    <div class="course-card__name">การออกแบบสถาปัตยกรรมของอินเทอร์เน็ตของสรรพสิ่ง</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ── Skills ── -->
+    <section class="section" id="skills">
+        <div class="container">
+            <h2 class="section__title">Skills</h2>
+            <div class="skills__group">
+                <h3>Frontend</h3>
+                <div class="skills__badges">
+                    <span class="badge badge--blue">HTML5</span>
+                    <span class="badge badge--blue">CSS3</span>
+                    <span class="badge badge--blue">JavaScript</span>
+                    <span class="badge badge--blue">React</span>
+                    <span class="badge badge--blue">Tailwind CSS</span>
+                    <span class="badge badge--blue">Software Quality Assurance and Testing</span>
+                </div>
+            </div>
+            <div class="skills__group">
+                <h3>Backend & Tools</h3>
+                <div class="skills__badges">
+                    <span class="badge badge--purple">Node.js</span>
+                    <span class="badge badge--purple">Next.js</span>
+                    <span class="badge badge--purple">PostgreSQL</span>
+                    <span class="badge badge--purple">Git</span>
+                    <span class="badge badge--purple">VS Code</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ── Projects ── -->
+    <section class="section section--alt" id="projects">
+        <div class="container">
+            <h2 class="section__title">Projects</h2>
+            <div class="projects__grid">
+                <div class="project-card">
+                    <div class="project-card__img project-card__img--1"></div>
+                    <div class="project-card__body">
+                        <h3>Profile Card</h3>
+                        <p>Profile card สร้างด้วย HTML + CSS Flexbox</p>
+                        <div class="project-card__tags"><span>HTML</span><span>CSS</span></div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-card__img project-card__img--2"></div>
+                    <div class="project-card__body">
+                        <h3>Personal Website</h3>
+                        <p>เว็บส่วนตัว Single Page พร้อม CSS Animation</p>
+                        <div class="project-card__tags"><span>HTML</span><span>CSS</span><span>Flexbox</span></div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-card__img project-card__img--3"></div>
+                    <div class="project-card__body">
+                        <h3>Stroke Card</h3>
+                        <p>เป็นโปรเจกต์ที่ทำเกี่ยวกับการเฝ้าระวังของโรค stroke</p>
+                        <div class="project-card__tags"><span>Python</span><span>CSS</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+    <!------hobby-->
+    <section class="section" id="hobby">
+        <div class="container">
+            <h2 class="section__title">Hobbies</h2>
+            <div class="hobby__grid">
+                <div class="hobby-card">
+                    <h3>Traveling</h3>
+                    <p>ชอบเดินเล่นไปเรื่อยๆ ไปเที่ยวสถานที่ใหม่ๆ</p>
+                    <h3>food</h3>
+                    <p>ชอบกินอาหารอร่อยๆ</p>
+                    <h3>Music</h3>
+                    <p>ชอบฟังเพลงหลากหลายแนว โดยเฉพาะเพลงที่มีจังหวะสนุกๆ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ── Contact ── -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section__title">Contact Me</h2>
+            <div class="contact__layout">
+                <div class="contact__info">
+                    <p>📧 <a href="https://your@gmail.com">peatzaza765@email.com</a></p>
+                    <p>🔗 <a href="https://github.com/MrPeat" target="_blank">github.com/MrPeat</a></p>
+                    <p>🔗 <a href="https://www.facebook.com/panuwat.kantakapan" target="_blank">facebook.com/Panuwat</a>
+                    </p>
+                    <p>📍 มหาวิทยาลัยทักษิณ, พัทลุง</p>
+                </div>
+                <form class="contact__form">
+                    <input type="text" placeholder="ชื่อของคุณ" class="form-input">
+                    <input type="email" placeholder="อีเมล" class="form-input">
+                    <textarea placeholder="ข้อความ" rows="4" class="form-input"></textarea>
+                    <button type="submit" class="btn btn--primary">ส่งข้อความ</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <!-- ── Footer ── -->
+    <footer class="footer">
+        <p>&copy; 2569 ชื่อ-สกุลของคุณ | Built with HTML & CSS</p>
+    </footer>
+</body>
+
+</html>

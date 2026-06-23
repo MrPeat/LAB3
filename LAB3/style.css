@@ -1,0 +1,536 @@
+/* ─── Reset ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* รีทุกอย่างเป็น 0 เพื่อเริ่มต้นใหม่เหมือนแบบอันนี้ทำให้ขนาดของบอร์ดเป็นค่าเริ่มต้นที่ไม่ผ่านการปรับแต่ง */
+
+/* ─── CSS Variables (Design Tokens) ─────────────────── */
+:root {
+    --primary: #06B6D4;
+    /* Cyan — สีหลัก */
+    --primary-dark: #0891B2;
+    --secondary: #8B5CF6;
+    /* Purple */
+    --dark: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --bg: #F8FAFC;
+    --bg-alt: #EFF6FF;
+    --white: #FFFFFF;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+    --transition: all 0.3s ease;
+}
+
+/* ตรงนี้เข้าใจว่าเป็นการตั้งสีของหน้าเว็ป */
+
+/* ─── Base ───────────────────────────────────────────── */
+html {
+    scroll-behavior: smooth;
+}
+
+/* smooth scroll เมื@อคลิก nav link */
+body {
+    font-family: 'Inter', 'Sarabun', sans-serif;
+    background-color: var(--bg);
+    color: var(--dark);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/*เป็นการปรับให้ตัวหนังสือดูดีขึ้นดูสบายตาและน่าจะเว้นช่องว่างใ้มันดูดีขึ้น*/
+
+/* ─── Container ─────────────────────────────────────── */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/*ปรับให้ตัวอักษรมาอยู่ตรงกลาง*/
+
+/* ─── Navbar ─────────────────────────────────────────── */
+.navbar {
+    position: sticky;
+    /* ติดด้านบนเมื@อ scroll */
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    background-color: var(--dark);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.nav-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    color: #CBD5E1;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/*หรับให้หัวเป็นแถบดำเหมือนไฮไลท์และเหมือนจะเปลี่ยนที่ตั้งของสิ่งที่อยู่ในแถบด้วยเช่น about,course,skill,project,contact ให้มาอยู่ทางขวาด้วย*/
+
+/* ─── Hero ───────────────────────────────────────────── */
+.hero {
+    position: relative;
+    /* จําเป็นสําหรับ overlay */
+    height: 100vh;
+    /* เต็มจอ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('https://i.pinimg.com/736x/8c/03/cf/8c03cfe5a622612b31c817194d9857fd.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* parallax effect */
+    text-align: center;
+}
+
+/* ทำให้ชื่อ-สกุลมาอยู่ตรงกลางหน้าจอใหญ่ๆและมีพื้นหลังเป็นรูปภาพที่เราใส่ไป*/
+
+/* Overlay — ทับรูปเพื@อให้อ่านข้อความได้ */
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    /* top:0 right:0 bottom:0 left:0 */
+    background: linear-gradient(135deg,
+            rgba(15, 23, 42, 0.80) 0%,
+            rgba(6, 182, 212, 0.30) 100%);
+}
+
+/* ทำให้พื้นหลังของชื่อ-สกุลมีความทึบขึ้นเพื่อให้อ่านง่ายขึ้น */
+
+/* Content อยู่เหนือ overlay */
+.hero__content {
+    position: relative;
+    /* z-index ต้องสูงกว่า overlay */
+    z-index: 1;
+    color: var(--white);
+    max-width: 700px;
+    padding: 24px;
+}
+
+/* ทำให้ข้อความที่อยู่ด้านหลังมาอยู่ด้านหน้าและเปลี่ยนอัการเป็นสีขาวเพื่อให้เห็นง่ายขึ้น */
+.hero__greeting {
+    font-size: 1.2rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/*ทำให้คำว่า "สวัสดีครับ/ค่ะ" มีขนาดเล็กกว่าชื่อ-สกุลและมีสีที่แตกต่างกันเพื่อเน้นความสำคัญของชื่อ-สกุลมากขึ้น*/
+.hero__name {
+    font-size: clamp(2rem, 6vw, 4rem);
+    /* responsive font size */
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.1;
+}
+
+/*ทำให้ชื่อ-สกุลมีขนาดใหญ่และปรับขนาดตามขนาดหน้าจอเพื่อให้ดูดีทั้งบนมือถือและเดสก์ท็อป*/
+.hero__role {
+    font-size: 1.2rem;
+    color: #CBD5E1;
+    margin-bottom: 40px;
+}
+
+/*ทำให้คำว่า "นักศึกษาวิทยาการคอมพิวเตอร์" มีขนาดเล็กกว่าชื่อ-สกุลและมีสีที่แตกต่างกันเพื่อเน้นความสำคัญของชื่อ-สกุลมากขึ้น*/
+.hero__actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/*ทำให้ปุ่ม "ดูโปรเจกต์" และ "ติดต่อฉัน" อยู่ในแถวเดียวกันและมีช่องว่างระหว่างกัน และปรับให้พวกมันจัดเรียงใหม่เมื่อหน้าจอเล็กลง*/
+/* ─── Buttons ────────────────────────────────────────── */
+.btn {
+    padding: 14px 32px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+/*/* ─── Buttons ────────────────────────────────────────── */
+.btn {
+    padding: 14px 32px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+/*ทำให้ปุ่มมีขนาดใหญ่พอที่จะคลิกได้ง่ายและมีการเปลี่ยนแปลงเมื่อโฮเวอร์เพื่อให้รู้สึกตอบสนองมากขึ้น*/
+.btn--primary {
+    background-color: var(--primary);
+    color: var(--dark);
+}
+
+/*ทำให้ปุ่มหลักมีสีพื้นหลังเป็นสี cyan และตัวอักษรเป็นสีเข้มเพื่อให้ดูโดดเด่น*/
+.btn--primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(6, 182, 212, 0.4);
+}
+
+/*ทำให้ปุ่มหลักมีสีเข้มขึ้นและยกขึ้นเล็กน้อยเมื่อโฮเวอร์เพื่อให้รู้สึกตอบสนองมากขึ้น*/
+.btn--outline {
+    border: 2px solid var(--white);
+    color: var(--white);
+}
+
+/*ทำให้ปุ่มแบบ outline มีขอบสีขาวและตัวอักษรเป็นสีขาวเพื่อให้ดูโดดเด่นบนพื้นหลังที่มืด*/
+.btn--outline:hover {
+    background-color: var(--white);
+    color: var(--dark);
+    transform: translateY(-3px);
+}
+
+/*ทำให้ปุ่มแบบ outline มีพื้นหลังสีขาวและตัวอักษรเป็นสีเข้มเมื่อโฮเวอร์เพื่อให้ดูโดดเด่นและรู้สึกตอบสนองมากขึ้น*/
+/* ─── Sections (shared styles) ──────────────────────── */
+.section {
+    padding: 80px 0;
+}
+
+.section--alt {
+    background-color: url
+}
+
+.section__title {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+}
+
+/*ทำให้หัวข้อของแต่ละ section มีขนาดใหญ่และอยู่ตรงกลาง และมีเส้นใต้เล็กๆเพื่อเพิ่มความสวยงาม*/
+/* underline ใต้หัวข้อ */
+.section__title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--primary);
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+/*ทำให้เส้นใต้มีความยาว 60px และมีสี cyan และอยู่ตรงกลางใต้หัวข้อ*/
+/* ─── About Me ────────────────────────────────────────── */
+.about__grid {
+    display: flex;
+    gap: 48px;
+    align-items: center;
+
+}
+
+.avatar-placeholder {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: url('https://i.pinimg.com/736x/0d/bf/72/0dbf7280981ec14651a4989a9ee44039.jpg') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+    /* ไม่ให้ย่อเมื@อพื)นที@น้อย */
+}
+
+.about__text h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.about__text p {
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+/*ทำให้ส่วน about me มีการจัดเรียงแบบ grid และมีช่องว่างระหว่างรูปและข้อความ และปรับสไตล์ของข้อความให้อ่านง่ายขึ้น*/
+/* ─── Course Cards ─────────────────────────────────────── */
+.course__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.course-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: var(--transition);
+}
+
+/*ทำให้การ์ดของแต่ละคอร์สมีพื้นหลังสีขาวและมีขอบสีเทาอ่อน และมีเส้นสี cyan ที่ด้านบนเพื่อเพิ่มความโดดเด่น และมีการเปลี่ยนแปลงเมื่อโฮเวอร์เพื่อให้รู้สึกตอบสนองมากขึ้น*/
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.course-card__code {
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.course-card__name {
+    font-weight: 600;
+}
+
+/*ทำให้รหัสวิชาในแต่ละการ์ดมีขนาดเล็กและสี cyan เพื่อให้ดูโดดเด่น และทำให้ชื่อวิชามีความหนาเพื่อให้ดูสำคัญขึ้น*/
+/* ─── Skills ──────────────────────────────────────────── */
+.skills__group {
+    margin-bottom: 32px;
+}
+
+.skills__group h3 {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.skills__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.badge {
+    padding: 8px 20px;
+    border-radius: 999px;
+    /* pill shape */
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: var(--transition);
+    cursor: default;
+}
+
+.badge--blue {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.badge--blue:hover {
+    background-color: #1D4ED8;
+    color: white;
+    transform: scale(1.05);
+}
+
+.badge--purple {
+    background-color: #EDE9FE;
+    color: #6D28D9;
+}
+
+.badge--purple:hover {
+    background-color: #6D28D9;
+    color: white;
+    transform: scale(1.05);
+}
+
+/*ทำให้ส่วนทักษะมีการจัดกลุ่มและมีสไตล์ของ badge ที่ดูดีและมีการเปลี่ยนแปลงเมื่อโฮเวอร์เพื่อให้รู้สึกตอบสนองมากขึ้น*/
+/* ─── Projects ────────────────────────────────────────── */
+.projects__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+}
+
+.project-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+}
+
+.project-card__img {
+    height: 250px;
+}
+
+/*ทำให้การ์ดโปรเจกต์มีพื้นหลังสีขาวและมีเงาเพื่อให้ดูโดดเด่น และมีการเปลี่ยนแปลงเมื่อโฮเวอร์เพื่อให้รู้สึกตอบสนองมากขึ้น และปรับขนาดของรูปภาพในแต่ละการ์ดให้เหมาะสม*/
+/* ใช้ gradient แทนรูปก่อน */
+.project-card__img--1 {
+    background: url('https://i.pinimg.com/1200x/8b/d2/ae/8bd2ae102bbb0c94ea16d76d808c68bf.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.project-card__img--2 {
+    background: url('https://i.pinimg.com/736x/b4/ed/f2/b4edf238314612035dfb1e7aff5e2844.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.project-card__img--3 {
+    background: url('https://i.pinimg.com/736x/e6/c9/be/e6c9bebea93ea6662f0f5647fad5952a.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.project-card__body {
+    padding: 20px;
+}
+
+.project-card__body h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.project-card__body p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.project-card__tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.project-card__tags span {
+    background: var(--bg-alt);
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/*ทำให้ส่วนโปรเจกต์มีการจัดเรียงแบบ grid และมีช่องว่างระหว่างการ์ดแต่ละใบ และปรับสไตล์ของการ์ดโปรเจกต์ให้ดูดีและมีการเปลี่ยนแปลงเมื่อโฮเวอร์เพื่อให้รู้สึกตอบสนองมากขึ้น*/
+/* ─── Contact ──────────────────────────────────────────── */
+.contact__layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.contact__info p {
+    margin-bottom: 16px;
+    font-size: 1rem;
+}
+
+.contact__info a {
+    color: var(--primary);
+    transition: var(--transition);
+}
+
+.contact__info a:hover {
+    text-decoration: underline;
+}
+
+.contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-input {
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: var(--primary);
+}
+
+/*ทำให้ส่วนติดต่อมีการจัดเรียงแบบ grid และมีช่องว่างระหว่างข้อมูลติดต่อและฟอร์ม และปรับสไตล์ของฟอร์มให้ดูดีและมีการเปลี่ยนแปลงเมื่อโฟกัสเพื่อให้รู้สึกตอบสนองมากขึ้น*/
+/* ─── Footer ────────────────────────────────────────────── */
+.footer {
+    text-align: center;
+    padding: 24px;
+    background-color: var(--dark);
+    color: #64748B;
+    font-size: 0.9rem;
+}
+
+/*ทำให้ส่วนท้ายของหน้าเว็ปมีพื้นหลังสีเข้มและตัวอักษรสีเทาอ่อนเพื่อให้ดูดีและมีความชัดเจน*/
+/* ─── Responsive (Mobile First) ─────────────────────── */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .about__grid {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact__layout {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 48px 0;
+    }
+}
+
+/*ปรับการจัดเรียงของ navbar และส่วน about me และ contact ให้เหมาะสมกับหน้าจอขนาดเล็ก และลด padding ของ section เพื่อให้ดูดีขึ้นบนมือถือ*/
